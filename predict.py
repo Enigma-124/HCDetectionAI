@@ -9,10 +9,11 @@ ex_col = ["project_id", "hours_spent", "log_hours", "hours_bucket"]
 X = df.drop(columns=ex_col).copy();
 y = df["hours_spent"]
 
-cat_col = [ "commit_cadence","author_account_age_years","primary_language", "framework", "hosting_type", "project_category", "author_prior_projects"]
+cat_col = [ "commit_cadence", "author_account_age_years", "primary_language", "framework", "hosting_type", "project_category", "author_prior_projects"]
 
 bool_col = X.select_dtypes(include=["bool"]).columns
 X[bool_col] = X[bool_col].astype("int8")
+
 boolobj_col = ["has_custom_art", "is_mobile_responsive", "is_multiplayer", "mentions_ai_api", "is_clone_or_tutorial"]
 
 for col in boolobj_col : X[col] = X[col].map({
@@ -30,9 +31,9 @@ y_train_log = np.log1p(y_train)
 y_valid_log = np.log1p(y_valid)
 
 model = CatBoostRegressor(
-    iterations = 1500,
-    depth=6,
-    learning_rate=0.03,
+    iterations = 2000,
+    depth=7,
+    learning_rate=0.02,
     loss_function="RMSE",
     eval_metric="RMSE",
     random_seed=42,
@@ -59,7 +60,7 @@ importance_df = importance_df.sort_values(
     ascending = False
 )
 
-print("\n20 IMP features")
+print("\nImportance of 20 columns")
 print(importance_df.head(20).to_string(index=False))
 
 pred_log=model.predict(X_valid)
