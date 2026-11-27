@@ -1,7 +1,6 @@
-import pandas as pd # type: ignore
-import numpy as np  # type: ignore
-from catboost import CatBoostRegressor # type: ignore
-from sklearn.model_selection import train_test_split # type: ignore
+import pandas as pd
+import numpy as np
+from catboost import CatBoostRegressor
 
 train_df = pd.read_csv("train.csv")
 test_df = pd.read_csv("test.csv")
@@ -38,11 +37,6 @@ for col in boolobj_col :
 for col in cat_col:
     X_train[col] = X_train[col].fillna("Unknown").astype(str)
     X_test[col] = X_test[col].fillna("Unknown").astype(str)
-
-X_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.2, random_state=42)
-
-y_train_log = np.log1p(y_train)
-y_valid_log = np.log1p(y_valid)
 
 model = CatBoostRegressor(
     iterations = 1500,
