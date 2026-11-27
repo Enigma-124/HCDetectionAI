@@ -1,7 +1,7 @@
-import pandas as pd
-import numpy as np
-from catboost import CatBoostRegressor
-from sklearn.model_selection import train_test_split
+import pandas as pd # type: ignore
+import numpy as np  # type: ignore
+from catboost import CatBoostRegressor # type: ignore
+from sklearn.model_selection import train_test_split # type: ignore
 
 df = pd.read_csv("train.csv")
 ex_col = ["project_id", "hours_spent", "log_hours", "hours_bucket"]
@@ -31,10 +31,11 @@ y_train_log = np.log1p(y_train)
 y_valid_log = np.log1p(y_valid)
 
 model = CatBoostRegressor(
-    iterations = 2000,
+    iterations = 1500,
     depth=7,
-    learning_rate=0.02,
+    learning_rate=0.06,
     loss_function="RMSE",
+    random_strength = 1,
     eval_metric="RMSE",
     random_seed=42,
     verbose=100
